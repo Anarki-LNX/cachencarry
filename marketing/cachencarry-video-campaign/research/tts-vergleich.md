@@ -62,4 +62,4 @@ Netz, Konten oder Kosten bedeuten.
 - Kokoro Deutsch: [Thorsten-Voice/Kokoro](https://huggingface.co/Thorsten-Voice/Kokoro), [hexgrad/kokoro#290](https://github.com/hexgrad/kokoro/issues/290)
 - Thorsten-Voice: [Piper 44 kHz](https://huggingface.co/Thorsten-Voice/Piper/raw/main/README.md), [VITS (Coqui)](https://huggingface.co/Thorsten-Voice/VITS), [GitHub](https://github.com/thorstenMueller/Thorsten-Voice)
 - Chatterbox: [Modellkarte](https://huggingface.co/ResembleAI/chatterbox/blob/main/README.md), [Resemble: Multilingual v3](https://www.resemble.ai/resources/chatterbox-multilingual-v3-tts-with-embedded-watermarking-for-25-languages)
-- Lizenzprüfung NuOrb: `/home/anarki/Projekte/Xiaomi/docs/lizenzpruefung.md`
+- Lizenzprüfung NuOrb: interne Notiz, nicht im Repo

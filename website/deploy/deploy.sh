@@ -5,7 +5,7 @@
 #
 # Only the owner runs this, after approving the publication. It refuses to run without --yes.
 # Defaults (override with flags or CACHENCARRY_WEB_DEPLOY_* variables):
-#   host vps (an alias in ~/.ssh/config, which also sets the port) · port from ssh config · user anarki · dir /opt/cachencarry-web · owner cachencarry-web
+#   host vps (an alias in ~/.ssh/config, which also sets the port) · port from ssh config · user from ssh config · dir /opt/cachencarry-web · owner cachencarry-web
 #   url https://cachencarry.loopout.tech · keep 5 builds
 #
 # Upload: rsync over SSH into <dir>/.incoming-<id>/ as the web-root owner (sudo -n -u, no password
@@ -19,7 +19,7 @@ site=$(cd "$here/.." && pwd)
 
 HOST=${CACHENCARRY_WEB_DEPLOY_HOST:-vps}
 PORT=${CACHENCARRY_WEB_DEPLOY_PORT:-}  # empty: the port from ~/.ssh/config
-USER_=${CACHENCARRY_WEB_DEPLOY_USER:-anarki}
+USER_=${CACHENCARRY_WEB_DEPLOY_USER:-}  # empty: the user from ~/.ssh/config
 DIR=${CACHENCARRY_WEB_DEPLOY_DIR:-/opt/cachencarry-web}
 OWNER=${CACHENCARRY_WEB_DEPLOY_OWNER:-cachencarry-web}
 URL=${CACHENCARRY_WEB_DEPLOY_URL:-https://cachencarry.loopout.tech}
@@ -44,7 +44,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ $YES -ne 1 ]]; then
-  echo "deploy.sh publishes the website to $USER_@$HOST:$DIR ($URL)."
+  echo "deploy.sh publishes the website to ${USER_:+$USER_@}$HOST:$DIR ($URL)."
   echo "Refusing to run without --yes."
   exit 2
 fi
@@ -52,7 +52,7 @@ fi
 for tool in rsync ssh curl node; do command -v "$tool" >/dev/null || { echo "missing: $tool" >&2; exit 2; }; done
 
 PORTOPT=(); [[ -n "$PORT" ]] && PORTOPT=(-p "$PORT")
-SSH=(ssh "${PORTOPT[@]}" -o BatchMode=yes -o ConnectTimeout=15 "$USER_@$HOST")
+SSH=(ssh "${PORTOPT[@]}" -o BatchMode=yes -o ConnectTimeout=15 "${USER_:+$USER_@}$HOST")
 remote() { "${SSH[@]}" "sudo -n -u $(printf %q "$OWNER") bash -s -- $(printf '%q ' "$@")" < "$here/remote-switch.sh"; }
 
 cd "$site"
@@ -74,7 +74,7 @@ rsync -rlt --perms --chmod=D755,F644 --delete --omit-dir-times \
   --link-dest="$DIR/current/" \
   --rsync-path="sudo -n -u $(printf %q "$OWNER") rsync" \
   -e "ssh ${PORT:+-p $PORT} -o BatchMode=yes -o ConnectTimeout=15" \
-  dist/ "$USER_@$HOST:$DIR/.incoming-$id/"
+  dist/ "${USER_:+$USER_@}$HOST:$DIR/.incoming-$id/"
 
 echo "== switch"
 remote activate "$DIR" "$id" "$KEEP"

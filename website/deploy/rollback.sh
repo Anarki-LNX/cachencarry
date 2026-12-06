@@ -12,7 +12,7 @@ set -Eeuo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 HOST=${CACHENCARRY_WEB_DEPLOY_HOST:-vps}
 PORT=${CACHENCARRY_WEB_DEPLOY_PORT:-}  # empty: the port from ~/.ssh/config
-USER_=${CACHENCARRY_WEB_DEPLOY_USER:-anarki}
+USER_=${CACHENCARRY_WEB_DEPLOY_USER:-}  # empty: the user from ~/.ssh/config
 DIR=${CACHENCARRY_WEB_DEPLOY_DIR:-/opt/cachencarry-web}
 OWNER=${CACHENCARRY_WEB_DEPLOY_OWNER:-cachencarry-web}
 URL=${CACHENCARRY_WEB_DEPLOY_URL:-https://cachencarry.loopout.tech}
@@ -37,7 +37,7 @@ done
 [[ ( -z "$PORT" || "$PORT" =~ ^[0-9]+$ ) && "$DIR" == /* && "$DIR" != *..* ]] || { echo "bad port or dir" >&2; exit 2; }
 [[ -z "$TO" || "$TO" =~ ^[0-9A-Za-z][0-9A-Za-z._-]{0,79}$ ]] || { echo "bad build id" >&2; exit 2; }
 
-remote() { ssh ${PORT:+-p "$PORT"} -o BatchMode=yes -o ConnectTimeout=15 "$USER_@$HOST" "sudo -n -u $(printf %q "$OWNER") bash -s -- $(printf '%q ' "$@")" < "$here/remote-switch.sh"; }
+remote() { ssh ${PORT:+-p "$PORT"} -o BatchMode=yes -o ConnectTimeout=15 "${USER_:+$USER_@}$HOST" "sudo -n -u $(printf %q "$OWNER") bash -s -- $(printf '%q ' "$@")" < "$here/remote-switch.sh"; }
 
 if [[ $STATUS -eq 1 ]]; then
   remote status "$DIR"

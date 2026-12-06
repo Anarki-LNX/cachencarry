@@ -47,7 +47,7 @@ sudo install -d -o cachencarry-web -g cachencarry-web -m 755 /opt/cachencarry-we
 ```
 
 `deploy.sh` runs `sudo -n -u cachencarry-web` on the server, as for NetSluice (your
-`anarki` user has passwordless sudo there). Test:
+login user needs passwordless sudo there). Test:
 `ssh vps 'sudo -n -u cachencarry-web true && echo ok'`.
 
 ## 3. Caddy (repository wetter-crinitz)
