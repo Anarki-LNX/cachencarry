@@ -1,0 +1,46 @@
+# Cache & Carry website: its own small static web server, reachable only inside the
+# Docker network `web` as http://cachencarry-web:80. No port is published.
+#
+#   docker compose -f website/deploy/container/docker-compose.yml up -d
+#
+# CACHENCARRY_WEB_ROOT is the directory deploy/deploy.sh fills (releases/ plus the
+# `current` symlink). It is mounted read-only. Default: /opt/cachencarry-web.
+name: cachencarry-web
+
+services:
+  cachencarry-web:
+    image: caddy:2.11-alpine
+    container_name: cachencarry-web
+    restart: unless-stopped
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 32m
+    memswap_limit: 32m
+    pids_limit: 64
+    cpus: 0.5
+    environment:
+      GOMEMLIMIT: 24MiB
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${CACHENCARRY_WEB_ROOT:-/opt/cachencarry-web}:/srv/cachencarry:ro
+    tmpfs:
+      - /config:size=1m,uid=65534,gid=65534,mode=0700
+      - /data:size=1m,uid=65534,gid=65534,mode=0700
+    networks: [web]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/build.json"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: 1m
+        max-file: "2"
+
+networks:
+  web:
+    external: true
