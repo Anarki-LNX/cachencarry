@@ -10,7 +10,9 @@
 set -Eeuo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-HOST=${CACHENCARRY_WEB_DEPLOY_HOST:-vps}
+# Local settings that stay out of the repository (host alias and the like), see deploy.env.example.
+[[ -f "$here/deploy.env" ]] && . "$here/deploy.env"
+HOST=${CACHENCARRY_WEB_DEPLOY_HOST:-}  # SSH alias of the server, from deploy.env or --host
 PORT=${CACHENCARRY_WEB_DEPLOY_PORT:-}  # empty: the port from ~/.ssh/config
 USER_=${CACHENCARRY_WEB_DEPLOY_USER:-}  # empty: the user from ~/.ssh/config
 DIR=${CACHENCARRY_WEB_DEPLOY_DIR:-/opt/cachencarry-web}
@@ -37,6 +39,7 @@ done
 [[ ( -z "$PORT" || "$PORT" =~ ^[0-9]+$ ) && "$DIR" == /* && "$DIR" != *..* ]] || { echo "bad port or dir" >&2; exit 2; }
 [[ -z "$TO" || "$TO" =~ ^[0-9A-Za-z][0-9A-Za-z._-]{0,79}$ ]] || { echo "bad build id" >&2; exit 2; }
 
+[[ -n "$HOST" ]] || { echo "no server: set CACHENCARRY_WEB_DEPLOY_HOST in deploy/deploy.env or pass --host" >&2; exit 2; }
 remote() { ssh ${PORT:+-p "$PORT"} -o BatchMode=yes -o ConnectTimeout=15 "${USER_:+$USER_@}$HOST" "sudo -n -u $(printf %q "$OWNER") bash -s -- $(printf '%q ' "$@")" < "$here/remote-switch.sh"; }
 
 if [[ $STATUS -eq 1 ]]; then

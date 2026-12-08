@@ -1,15 +1,18 @@
 # Cache & Carry website: its own small static web server, reachable only inside the
-# Docker network `web` as http://cachencarry-web:80. No port is published.
+# Docker network of the central Caddy as http://cachencarry-web:80. No port is published.
 #
 #   docker compose -f website/deploy/container/docker-compose.yml up -d
 #
 # CACHENCARRY_WEB_ROOT is the directory deploy/deploy.sh fills (releases/ plus the
 # `current` symlink). It is mounted read-only. Default: /opt/cachencarry-web.
+# CACHENCARRY_WEB_NET is that external network. Default: seiten.
+# deploy/container.sh writes both into a .env file next to this file on the server.
 name: cachencarry-web
 
 services:
   cachencarry-web:
-    image: caddy:2.11-alpine
+    # Same image and digest as the central Caddy on the server: no extra download, updated only on purpose.
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     container_name: cachencarry-web
     restart: unless-stopped
     user: "65534:65534"
@@ -43,4 +46,5 @@ services:
 
 networks:
   web:
+    name: ${CACHENCARRY_WEB_NET:-seiten}
     external: true
