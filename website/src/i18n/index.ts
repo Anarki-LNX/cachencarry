@@ -27,11 +27,13 @@ export type ShotKey = 'dashboard' | 'liveTraffic' | 'downloads' | 'storage' | 'm
 
 const de = {
   meta: {
-    title: 'Cache & Carry · Paketcache für dein Netzwerk · Open Source',
+    title: 'Cache & Carry · Paketcache für APT und Pacman im LAN',
     description:
-      'Cache & Carry ist ein selbst gehosteter Paketcache für APT und Pacman. Einmal aus dem Internet laden, dann von jedem Rechner im LAN abholen. Open Source unter Apache 2.0.',
+      'Cache & Carry ist ein selbst gehosteter Paketcache für APT und Pacman. Updates einmal laden, dann jeden Linux-Rechner im LAN schnell versorgen. Open Source.',
     ogAlt: 'Cache & Carry Logo mit dem Slogan: Download once, carry out as often as you like.',
-    chooseTitle: 'Cache & Carry · Sprache wählen / Choose your language',
+    chooseTitle: 'Cache & Carry · Paketcache fürs LAN · Sprache / Language',
+    chooseDescription:
+      'Cache & Carry: selbst gehosteter Paketcache für APT und Pacman. Self-hosted package cache for APT and Pacman. Open Source, Deutsch oder English.',
   },
   a11y: {
     skip: 'Zum Inhalt springen',
@@ -57,6 +59,7 @@ const de = {
   hero: {
     eyebrow: 'Open Source · Self-hosted · Linux',
     title: 'Cache & Carry',
+    kind: 'Paketcache für APT und Pacman',
     tagline: 'Dein Netzwerk. Deine Pakete. Dein Cache.',
     lead: 'Cache & Carry speichert heruntergeladene Linux-Pakete in deinem lokalen Netzwerk. Einmal aus dem Internet laden, danach von allen Rechnern im LAN abholen.',
     ctaGithub: 'Auf GitHub ansehen',
@@ -453,11 +456,13 @@ export type Copy = typeof de;
 
 const en: Copy = {
   meta: {
-    title: 'Cache & Carry · Package cache for your network · Open source',
+    title: 'Cache & Carry · Self-hosted APT and Pacman package cache',
     description:
-      'Cache & Carry is a self-hosted package cache for APT and Pacman. Download once from the Internet, then serve every machine on your LAN. Open source under Apache 2.0.',
+      'Cache & Carry is a self-hosted package cache for APT and Pacman. Download updates once, then serve every Linux machine on your LAN at full speed. Open source.',
     ogAlt: 'Cache & Carry logo with the slogan: Download once, carry out as often as you like.',
-    chooseTitle: 'Cache & Carry · Choose your language / Sprache wählen',
+    chooseTitle: 'Cache & Carry · Package cache for your LAN · Language',
+    chooseDescription:
+      'Cache & Carry: self-hosted package cache for APT and Pacman. Selbst gehosteter Paketcache für APT und Pacman. Open source, English or Deutsch.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -483,6 +488,7 @@ const en: Copy = {
   hero: {
     eyebrow: 'Open source · Self-hosted · Linux',
     title: 'Cache & Carry',
+    kind: 'Package cache for APT and Pacman',
     tagline: 'Your network. Your packages. Your cache.',
     lead: 'Cache & Carry keeps the Linux packages your machines download on your own network. Download once from the Internet, then serve every machine on your LAN.',
     ctaGithub: 'View on GitHub',

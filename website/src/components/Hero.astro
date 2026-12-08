@@ -130,7 +130,8 @@ const hitWin: [number, number][] = [
   [sec(5.1), sec(7.1)],
   [sec(10.1), sec(12.8)],
 ];
-const f = (n: number) => n.toFixed(4);
+// SMIL keyTimes must stay within 0 and 1, a pulse near the loop end is cut there.
+const f = (n: number) => Math.min(Math.max(n, 0), 1).toFixed(4);
 const motion = (m: Move) => ({
   keyPoints: m.reverse ? '1;1;0;0' : '0;0;1;1',
   keyTimes: `0;${f(m.t0)};${f(m.t1)};1`,
@@ -174,7 +175,10 @@ const hitWindow = windows(hitWin);
         <span class="num">●</span> {h.eyebrow}
       </p>
       <h1 id="hero-title" class="hero__title">
-        Cache <em>&amp;</em> Carry
+        <span class="hero__name">
+          Cache <em>&amp;</em> Carry
+        </span>
+        <span class="hero__kind">{h.kind}</span>
       </h1>
       <p class="hero__tagline">{h.tagline}</p>
       <p class="lead hero__lead">{h.lead}</p>
@@ -402,6 +406,20 @@ const hitWindow = windows(hitWin);
   .hero__title em {
     color: var(--gate);
     font-style: italic;
+  }
+  .hero__name {
+    display: block;
+  }
+  .hero__kind {
+    display: block;
+    margin-top: var(--s-3);
+    color: var(--soft);
+    font-family: var(--font-mono);
+    font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
   .hero__tagline {
     font-family: var(--font-display);

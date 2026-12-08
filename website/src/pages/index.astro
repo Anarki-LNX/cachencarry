@@ -25,12 +25,7 @@ const cards = [
 ] as const;
 ---
 
-<Base
-  locale={null}
-  title={copy.de.meta.chooseTitle}
-  description={`${copy.de.meta.description} ${copy.en.meta.description}`}
-  chrome={false}
->
+<Base locale={null} title={copy.de.meta.chooseTitle} description={copy.de.meta.chooseDescription} chrome={false}>
   <div class="choose">
     <div class="choose__glow" aria-hidden="true"></div>
     <div class="container choose__inner">

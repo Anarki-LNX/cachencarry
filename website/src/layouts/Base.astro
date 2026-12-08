@@ -59,9 +59,11 @@ const jsonLd = softwareJsonLd
       codeRepository: REPO.url,
       downloadUrl: REPO.latestRelease,
       isAccessibleForFree: true,
+      image: ogImage,
       inLanguage: ['de', 'en'],
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       author: { '@type': 'Organization', name: 'LOOP OUT TECH', url: 'https://loopout.tech' },
+      publisher: { '@type': 'Organization', name: 'LOOP OUT TECH', url: 'https://loopout.tech' },
     }
   : null;
 const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';

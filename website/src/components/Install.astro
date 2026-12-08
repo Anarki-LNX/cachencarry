@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 import CodeBlock from './CodeBlock.astro';
-import { REPO } from '~/config/site';
+import { REPO, RELEASE } from '~/config/site';
 import { type Locale, t, anchors } from '~/i18n';
 
 // Commands are copied from README.md and DEPLOYMENT.md of the repository
@@ -15,7 +15,8 @@ const tr = t(locale);
 const s = tr.install;
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-const pveScript = 'https://raw.githubusercontent.com/Anarki-LNX/cachencarry/main/scripts/proxmox-lxc.sh';
+// Pinned to the release tag, not the moving main branch: a page visitor runs this as root.
+const pveScript = `https://raw.githubusercontent.com/Anarki-LNX/cachencarry/v${RELEASE.version}/scripts/proxmox-lxc.sh`;
 const cmd = {
   proxmox: `bash -c "$(curl -fsSL ${pveScript})"`,
   proxmoxUpdate: `bash -c "$(curl -fsSL ${pveScript})" -- update <ID>`,

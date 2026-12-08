@@ -49,12 +49,13 @@ const links = [
     </nav>
 
     <div class="hdr__actions">
-      <a class="hdr__lang" href={homePath(other)} hreflang={other} lang={other} aria-label={tr.a11y.langSwitch}>
+      <a class="hdr__lang" href={homePath(other)} hreflang={other} lang={other}>
         <span class:list={{ on: locale === 'de' }}>DE</span>
         <span class="hdr__slash" aria-hidden="true">
           /
         </span>
         <span class:list={{ on: locale === 'en' }}>EN</span>
+        <span class="visually-hidden">{tr.a11y.langSwitch}</span>
       </a>
       <a class="hdr__icon" href={REPO.url} target="_blank" rel="noopener noreferrer">
         <Icon name="github" size={18} />

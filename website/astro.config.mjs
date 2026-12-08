@@ -18,7 +18,8 @@ export default defineConfig({
   },
   integrations: [
     // hreflang alternates live in each page's <head>; the sitemap only lists the pages.
-    sitemap({ filter: (page) => !page.endsWith('/404/') }),
+    // lastmod is the build time: the site is one page per language, rebuilt with each change.
+    sitemap({ filter: (page) => !page.endsWith('/404/'), lastmod: new Date() }),
   ],
   prefetch: false,
   devToolbar: { enabled: false },

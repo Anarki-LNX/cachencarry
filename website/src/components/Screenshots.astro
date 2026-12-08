@@ -56,49 +56,51 @@ const full = await Promise.all(shots.map((x) => getImage({ src: x.src, format: '
 
       <div class="shots__panels">
         {shots.map((x, i) => (
-          <figure
+          <div
             class="shots__panel"
             role="tabpanel"
             id={`shot-panel-${x.key}`}
             aria-labelledby={`shot-tab-${x.key}`}
             data-panel
           >
-            <div class="shots__frame">
-              <div class="shots__chrome" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <span>cachencarry · {s.items[x.key].tab}</span>
+            <figure class="shots__fig">
+              <div class="shots__frame">
+                <div class="shots__chrome" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <span>cachencarry · {s.items[x.key].tab}</span>
+                </div>
+                <a
+                  class="shots__link"
+                  href={full[i]?.src}
+                  data-lb
+                  data-lb-w={x.src.width}
+                  data-lb-h={x.src.height}
+                  data-lb-alt={s.items[x.key].alt}
+                  data-lb-caption={s.items[x.key].caption}
+                >
+                  <Picture
+                    src={x.src}
+                    alt={s.items[x.key].alt}
+                    formats={['avif', 'webp']}
+                    widths={[480, 800, 1200, 1600]}
+                    sizes="(min-width: 1240px) 1180px, 100vw"
+                    loading="lazy"
+                    class="shots__img"
+                  />
+                  <span class="shots__zoom">
+                    <Icon name="expand" size={16} />
+                    <span>{s.zoom}</span>
+                  </span>
+                </a>
               </div>
-              <a
-                class="shots__link"
-                href={full[i]?.src}
-                data-lb
-                data-lb-w={x.src.width}
-                data-lb-h={x.src.height}
-                data-lb-alt={s.items[x.key].alt}
-                data-lb-caption={s.items[x.key].caption}
-              >
-                <Picture
-                  src={x.src}
-                  alt={s.items[x.key].alt}
-                  formats={['avif', 'webp']}
-                  widths={[480, 800, 1200, 1600]}
-                  sizes="(min-width: 1240px) 1180px, 100vw"
-                  loading="lazy"
-                  class="shots__img"
-                />
-                <span class="shots__zoom">
-                  <Icon name="expand" size={16} />
-                  <span>{s.zoom}</span>
-                </span>
-              </a>
-            </div>
-            <figcaption class="shots__cap">
-              <span class="label">{s.note}</span>
-              <span>{s.items[x.key].caption}</span>
-            </figcaption>
-          </figure>
+              <figcaption class="shots__cap">
+                <span class="label">{s.note}</span>
+                <span>{s.items[x.key].caption}</span>
+              </figcaption>
+            </figure>
+          </div>
         ))}
       </div>
 
