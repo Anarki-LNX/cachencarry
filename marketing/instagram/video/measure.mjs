@@ -1,11 +1,13 @@
 // Prints the boxes (CSS pixels, page coordinates) of interface elements, so
 // highlights in the video sit exactly on them.
 import { chromium } from "playwright-core";
+// Password of the throwaway demo instance from demo.sh (127.0.0.1 only).
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "demo-instance-pw";
 const BASE = "http://127.0.0.1:18086";
 const browser = await chromium.launch({ executablePath: "/usr/bin/chromium" });
 const ctx = await browser.newContext({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: 1 });
 await ctx.addInitScript(() => { localStorage.setItem("cachencarry.lang", "en"); });
-await ctx.request.post(`${BASE}/api/v1/login`, { data: { username: "admin", password: "demo-instance-pw" } });
+await ctx.request.post(`${BASE}/api/v1/login`, { data: { username: "admin", password: DEMO_PASSWORD } });
 const page = await ctx.newPage();
 const box = async (path, label, finder) => {
   await page.goto(BASE + path); await page.waitForTimeout(1500);

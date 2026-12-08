@@ -5,6 +5,8 @@
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
+// Password of the throwaway demo instance from demo.sh (127.0.0.1 only).
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "demo-instance-pw";
 
 const BASE = "http://127.0.0.1:18086";
 const OUT = new URL("./public/footage/", import.meta.url).pathname;
@@ -26,7 +28,7 @@ async function open(width, height, path) {
     localStorage.setItem("cachencarry.lang", "en");
     localStorage.setItem("cachencarry.theme", "dark");
   });
-  const res = await context.request.post(`${BASE}/api/v1/login`, { data: { username: "admin", password: "demo-instance-pw" } });
+  const res = await context.request.post(`${BASE}/api/v1/login`, { data: { username: "admin", password: DEMO_PASSWORD } });
   if (!res.ok()) throw new Error("login failed: " + res.status());
   const page = await context.newPage();
   await page.goto(BASE + path, { waitUntil: "networkidle" }).catch(() => page.goto(BASE + path));

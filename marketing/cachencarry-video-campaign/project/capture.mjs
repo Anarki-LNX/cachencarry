@@ -9,6 +9,8 @@
 import { chromium } from "playwright-core";
 import { spawn, execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+// Password of the throwaway demo instance from demo.sh (127.0.0.1 only).
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "demo-instance-pw";
 
 const SITE = "http://cachencarry.lan:8080";
 const OUT = new URL("./public/footage/", import.meta.url).pathname;
@@ -44,7 +46,7 @@ async function open(width, height, path, scale = 2) {
   // Log in from inside the page (the API client of Playwright cannot use a plain HTTP proxy).
   if (!session) {
   await page.goto(SITE + "/login", { waitUntil: "domcontentloaded" });
-  const status = await page.evaluate(async () => (await fetch("/api/v1/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username: "admin", password: "demo-instance-pw" }) })).status);
+  const status = await page.evaluate(async () => (await fetch("/api/v1/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username: "admin", password: DEMO_PASSWORD }) })).status);
   if (status >= 300) throw new Error("login failed: " + status);
   session = await context.storageState();
   }
