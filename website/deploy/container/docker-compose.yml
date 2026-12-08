@@ -15,7 +15,7 @@ services:
     image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     container_name: cachencarry-web
     restart: unless-stopped
-    user: "65534:65534"
+    user: '65534:65534'
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
@@ -33,7 +33,7 @@ services:
       - /data:size=1m,uid=65534,gid=65534,mode=0700
     networks: [web]
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/build.json"]
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1/build.json']
       interval: 30s
       timeout: 5s
       retries: 3
@@ -42,7 +42,7 @@ services:
       driver: json-file
       options:
         max-size: 1m
-        max-file: "2"
+        max-file: '2'
 
 networks:
   web:
