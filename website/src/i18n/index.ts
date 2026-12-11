@@ -433,8 +433,6 @@ const de = {
     by: 'Ein Projekt von',
     loopoutPage: 'Projektseite bei LOOP OUT TECH',
     privacyNote: 'Diese Website setzt keine Cookies und nutzt kein Tracking.',
-    climate: '1 % unserer Umsätze über Stripe fließt in die CO₂-Entnahme mit Stripe Climate.',
-    climateUrl: 'https://stripe.com/de/climate',
     slogan: 'Download once. Carry it across your network.',
   },
   code: {
@@ -861,8 +859,6 @@ const en: Copy = {
     by: 'A project by',
     loopoutPage: 'Project page at LOOP OUT TECH',
     privacyNote: 'This website sets no cookies and uses no tracking.',
-    climate: '1 % of our revenue via Stripe goes to carbon removal with Stripe Climate.',
-    climateUrl: 'https://stripe.com/climate',
     slogan: 'Download once. Carry it across your network.',
   },
   code: {
