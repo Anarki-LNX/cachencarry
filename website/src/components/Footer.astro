@@ -92,6 +92,12 @@ const legal = [
         </a>
       </p>
       <p>{f.privacyNote}</p>
+      <p>
+        <a class="ftr__climate" href={f.climateUrl} {...ext}>
+          {f.climate}
+          <span class="visually-hidden"> {tr.a11y.newTab}</span>
+        </a>
+      </p>
       <p>Apache License 2.0</p>
     </div>
   </div>
@@ -172,6 +178,15 @@ const legal = [
     font-size: 0.8125rem;
     letter-spacing: 0.08em;
     text-decoration: none;
+  }
+  .ftr__climate {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.2em;
+  }
+  .ftr__climate:hover {
+    color: var(--soft);
   }
   @media (min-width: 960px) {
     .ftr__top {
